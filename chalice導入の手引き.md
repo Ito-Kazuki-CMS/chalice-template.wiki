@@ -66,10 +66,10 @@ pythonではプログラムの用途に合わせて特定のバージョンを�
 - 一応、これで実行確認は出来ているのだが、実感が湧かない……
   - [こちら](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/API%E2%80%90Tester%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FAPI%E5%AE%9F%E8%A1%8C%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の記載を一例に他のAPIも含め、テスト可能
 
-### デバッグについて
+## デバッグ
 PyCharmのメニューから「実行」→「プロセスにアタッチ」を選択し、実行したプロセスを選択する事で普段のデバッグと同じ様に可能<br>
 参考：[https://qiita.com/akiraabe/items/5badd0e80b6d6efd950f](https://qiita.com/akiraabe/items/5badd0e80b6d6efd950f)
 
-## ここまでで……
+## AWS環境へのデプロイ
 ローカルでの確認が出来た為、この後は成果物としてAWS環境上にデプロイし、動作確認を行う<br>
 デプロイ等が可能なIAMユーザーを事前に用意しておくこと
