@@ -54,14 +54,22 @@ pythonではプログラムの用途に合わせて特定のバージョンを�
 
 選択後、構築された仮想環境に対して、「requirements.txt」に記載されたパッケージをインストールする
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
-  - python.exe -m pip install -r requirements.txt
+  - `python.exe -m pip install -r requirements.txt`
 ![image](https://github.com/user-attachments/assets/89d32a4e-3ce3-428e-a56f-c9572954ea36)
 
 ## プロジェクトのローカル実行
 ここまでの作業でローカルでの実行環境が構築出来ている為、ローカルでAPIとして実行してみる
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
-  - chalice local --stage local --port 8000
+  - `chalice local --stage local --port 8000`
 - 「Serving on ……」に表示されたリンクを押下して以下の画面が表示されることを確認<br>
 ![image](https://github.com/user-attachments/assets/28d89f1f-1e77-40e8-ad52-f53cefe7214c)
 - 一応、これで実行確認は出来ているのだが、実感が湧かない……
   - [こちら](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/API%E2%80%90Tester%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FAPI%E5%AE%9F%E8%A1%8C%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の記載を一例に他のAPIも含め、テスト可能
+
+### デバッグについて
+PyCharmのメニューから「実行」→「プロセスにアタッチ」を選択し、実行したプロセスを選択する事で普段のデバッグと同じ様に可能<br>
+参考：[https://qiita.com/akiraabe/items/5badd0e80b6d6efd950f](https://qiita.com/akiraabe/items/5badd0e80b6d6efd950f)
+
+## ここまでで……
+ローカルでの確認が出来た為、この後は成果物としてAWS環境上にデプロイし、動作確認を行う<br>
+デプロイ等が可能なIAMユーザーを事前に用意しておくこと
