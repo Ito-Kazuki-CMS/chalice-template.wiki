@@ -64,3 +64,4 @@ pythonではプログラムの用途に合わせて特定のバージョンを�
 - 「Serving on ……」に表示されたリンクを押下して以下の画面が表示されることを確認<br>
 ![image](https://github.com/user-attachments/assets/28d89f1f-1e77-40e8-ad52-f53cefe7214c)
 - 一応、これで実行確認は出来ているのだが、実感が湧かない……
+  - [こちら](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/API%E2%80%90Tester%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FAPI%E5%AE%9F%E8%A1%8C%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の記載を一例に他のAPIも含め、テスト可能
