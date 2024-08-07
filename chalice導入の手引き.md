@@ -9,13 +9,15 @@ chip：Chaliceの意味
 
 
 ## 手順目次
+* フォルダ構成について
 * PyCharmのインストール
 * テンプレートプロジェクトの配置・展開
-* 仮想環境の構築
+* インタープリターの設定・仮想環境の構築
 * プロジェクトのローカル実行
 * デバッグ
 * AWS環境へのデプロイ
 * AWS環境を用いた実行確認
+* 参考サイト
 
 ## PyCharmのインストール
 [こちら](https://www.jetbrains.com/ja-jp/pycharm/download/?section=windows)からPyCharm Community版をダウンロードし、インストールを行う<br>
@@ -29,13 +31,17 @@ chip：Chaliceの意味
 
 
 ## テンプレートプロジェクトの配置・展開
-GitHub上からテンプレートプロジェクトをローカルにダウンロードする<br>
-PyCharmを起動し、ダウンロードしたフォルダを選択する
+- 右上の「VCSから取得」を選択
+- リポジトリURLを選択した状態でURLに以下を入力する
+  - 'https://github.com/Ito-Kazuki-CMS/chalice-template.git'
+- ディレクトリはプロジェクトを格納したい任意の場所を選択すること
 
-## 仮想環境の構築
-選択後、以下の様な画面が表示される<br>
-特に変更せず、「OK」を選択<br>
-![image](https://github.com/user-attachments/assets/9fda1ee9-cacc-4eeb-83d1-f96b8b27d4bd)
+## インタープリターの設定・仮想環境の構築
+- 未設定の場合、右下に<インタープリターがありません>と表示されているので、それをクリック
+- 「新規インタープリターの追加」 → 「ローカルインタープリターの追加」を選択
+- Virtualenv環境が選択された状態で以下の内容で入力する
+  - 環境は「新規」を選択
+  - 場所はプロジェクトを
 
 ```
 chip：仮想環境を使う理由について
@@ -47,22 +53,27 @@ pythonではプログラムの用途に合わせて特定のバージョンを�
 使用しているバージョンによって計算方法やその思想が異なる場合もある為、
 実験内容に合わせて特定のバージョンを用いるというシーンが多い。
 
+今回はPyCharmで仮想環境の構築や切り替えを自動的に行うが、
+手動での切り替え等、詳しい事が知りたい方は参考リンクを参照。
+
 参考：https://www.python.jp/install/windows/venv.html
 ```
 
 
 選択後、構築された仮想環境に対して、「requirements.txt」に記載されたパッケージをインストールする
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
+  - `cd chaliceApp`
   - `python.exe -m pip install -r requirements.txt`
-![image](https://github.com/user-attachments/assets/89d32a4e-3ce3-428e-a56f-c9572954ea36)
+![image](https://github.com/user-attachments/assets/fbab7bb8-42ab-4059-b885-3efb7971843c)
 
 ## プロジェクトのローカル実行
 ここまでの作業でローカルでの実行環境が構築出来ている為、ローカルでAPIとして実行してみる
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
   - `chalice local --stage local --port 8000`
-- 「Serving on ……」に表示されたリンクを押下して以下の画面が表示されることを確認<br>
-- 終了はコマンド等ではなく、単純にターミナルを閉じる形で対応
+- 「Serving on ……」に表示されたリンクを押下して以下の画面がブラウザに表示されることを確認<br>
+![image](https://github.com/user-attachments/assets/dbbc4e0b-09ed-4386-b6a8-368761d60fd8)
 ![image](https://github.com/user-attachments/assets/28d89f1f-1e77-40e8-ad52-f53cefe7214c)
+- 終了はコマンド等ではなく、単純にターミナルを閉じる形で対応
 - 一応、これで実行確認は出来ているのだが、実感が湧かない……
   - [こちら](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/API%E2%80%90Tester%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FAPI%E5%AE%9F%E8%A1%8C%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の記載を一例に他のAPIも含め、テスト可能
 
@@ -90,3 +101,18 @@ PyCharmのメニューから「実行」→「プロセスにアタッチ」を�
   - Secret access key:csvファイルのSecret access keyを入力
   - Default region name [None]: ap-northeast-1
   - Default output format [None]:json
+
+
+
+
+
+### 参考サイト
+最後に、今回のwikiやテンプレートコードを作成する際に参考としたサイトを記載する
+- [全プロジェクトで重宝されるイケてるREADMEを作成しよう！](https://qiita.com/shun198/items/c983c713452c041ef787)
+  - Markdownはこちらの記事を参考に作成
+- [サクッとChaliceでAPI作ってみた！(入門編)](https://www.cloudbuilders.jp/articles/2265/)
+  - Chalice関係の情報についてはこちらを参照
+- [【Windows】AWS CLI のインストールと設定手順（Python＆pip使用）](https://qiita.com/C_HERO/items/711edd101ea79198bdfb)
+  - AWS CLIについては、こちらの記事で単独でのインストールから詳細な手順が記載されている
+  - 今回は仮想環境構築時にrequirements.txtを用いて一括インストールをしている為、詳しく確認したい方はこちらを参照
+
