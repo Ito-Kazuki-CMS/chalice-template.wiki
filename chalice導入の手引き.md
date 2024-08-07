@@ -33,11 +33,12 @@ chip：Chaliceの意味
 ## テンプレートプロジェクトの配置・展開
 - 右上の「VCSから取得」を選択
 - リポジトリURLを選択した状態でURLに以下を入力する
-  - 'https://github.com/Ito-Kazuki-CMS/chalice-template.git'
+  - `https://github.com/Ito-Kazuki-CMS/chalice-template.git`
 - ディレクトリはプロジェクトを格納したい任意の場所を選択すること
 
 ## インタープリターの設定・仮想環境の構築
-- 未設定の場合、右下に<インタープリターがありません>と表示されているので、それをクリック
+- デフォルト設定の場合、右下に<インタープリターがありません>と表示されているので、それをクリック
+  - 過去に設定した事がある場合は、その時に設定した内容が代わりに表示されているので留意
 - 「新規インタープリターの追加」 → 「ローカルインタープリターの追加」を選択
 - Virtualenv環境が選択された状態で以下の内容で入力する
   - 環境は「新規」を選択
@@ -64,6 +65,7 @@ pythonではプログラムの用途に合わせて特定のバージョンを�
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
   - `cd chaliceApp`
   - `python.exe -m pip install -r requirements.txt`
+
 ![image](https://github.com/user-attachments/assets/fbab7bb8-42ab-4059-b885-3efb7971843c)
 
 ## プロジェクトのローカル実行
@@ -73,13 +75,15 @@ pythonではプログラムの用途に合わせて特定のバージョンを�
 - 「Serving on ……」に表示されたリンクを押下して以下の画面がブラウザに表示されることを確認<br>
 ![image](https://github.com/user-attachments/assets/dbbc4e0b-09ed-4386-b6a8-368761d60fd8)
 ![image](https://github.com/user-attachments/assets/28d89f1f-1e77-40e8-ad52-f53cefe7214c)
-- 終了はコマンド等ではなく、単純にターミナルを閉じる形で対応
+  - 終了はコマンド等ではなく、単純にターミナルを閉じる形で対応
 - 一応、これで実行確認は出来ているのだが、実感が湧かない……
   - [こちら](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/API%E2%80%90Tester%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FAPI%E5%AE%9F%E8%A1%8C%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の記載を一例に他のAPIも含め、テスト可能
 
 ## デバッグ
-PyCharmのメニューから「実行」→「プロセスにアタッチ」を選択し、実行したプロセスを選択する事で普段のデバッグと同じ様に可能<br>
-参考：[https://qiita.com/akiraabe/items/5badd0e80b6d6efd950f](https://qiita.com/akiraabe/items/5badd0e80b6d6efd950f)
+- PyCharmのメニューから「実行」→「プロセスにアタッチ」を選択する
+- 実行したプロセスを選択する事で普段のデバッグと同じ様に可能
+
+参考：[AWS ChaliceをPyCharmでローカルデバッグ実行する](https://qiita.com/akiraabe/items/5badd0e80b6d6efd950f)
 
 ## AWS環境へのデプロイ
 ローカルでの確認が出来た為、この後は成果物としてAWS環境上にデプロイし、動作確認を行う<br>
@@ -110,9 +114,11 @@ PyCharmのメニューから「実行」→「プロセスにアタッチ」を�
 最後に、今回のwikiやテンプレートコードを作成する際に参考としたサイトを記載する
 - [全プロジェクトで重宝されるイケてるREADMEを作成しよう！](https://qiita.com/shun198/items/c983c713452c041ef787)
   - Markdownはこちらの記事を参考に作成
+- [PyCharmを日本語化](https://qiita.com/hirotakasengoku999/items/4a29c78153cc15699e43)
+  - 今回はVSCodeの設定を引き継いた為、設定は不要だったが必要な場合はこちらを参照して設定を行う
 - [サクッとChaliceでAPI作ってみた！(入門編)](https://www.cloudbuilders.jp/articles/2265/)
   - Chalice関係の情報についてはこちらを参照
 - [【Windows】AWS CLI のインストールと設定手順（Python＆pip使用）](https://qiita.com/C_HERO/items/711edd101ea79198bdfb)
   - AWS CLIについては、こちらの記事で単独でのインストールから詳細な手順が記載されている
-  - 今回は仮想環境構築時にrequirements.txtを用いて一括インストールをしている為、詳しく確認したい方はこちらを参照
+  - 今回は仮想環境構築時にrequirements.txtを用いて一括インストールをしている為、詳細はこちらを参照
 
