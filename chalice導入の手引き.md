@@ -9,18 +9,15 @@
 
 
 ## 手順目次
-* フォルダ構成について
 * PyCharmのインストール
 * テンプレートプロジェクトの配置・展開
 * インタープリターの設定・仮想環境の構築
+* フォルダ構成について
 * プロジェクトのローカル実行
 * デバッグ
 * AWS環境へのデプロイ
 * AWS環境を用いた実行確認
 * 参考サイト
-
-## フォルダ構成について
-
 
 ## PyCharmのインストール
 [こちら](https://www.jetbrains.com/ja-jp/pycharm/download/?section=windows)からPyCharm Community版をダウンロードし、インストールを行う<br>
@@ -70,6 +67,14 @@
   - `python.exe -m pip install -r requirements.txt`
 
 ![image](https://github.com/user-attachments/assets/fbab7bb8-42ab-4059-b885-3efb7971843c)
+
+## フォルダ構成について
+ここまでの作業時点でのフォルダ構成について記載する
+chalice-template
+|-chaliceApp
+|-chalice-api-test.json
+|-README.md
+
 
 ## プロジェクトのローカル実行
 ここまでの作業でローカルでの実行環境が構築出来ている為、ローカルでAPIとして実行してみる
