@@ -36,7 +36,7 @@
 - 前提：[こちらの作業](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/Chalice%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E5%B0%8E%E5%85%A5%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D#%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%AE%E5%AE%9F%E6%96%BD)まで実施した状態でテストを実施すること
 - 「@app.route('/') テスト」を選択する
 - `http://127.0.0.1:8000/`の部分をコンソールに出力されたURLに置き換える
-  - `http://127.0.0.1:8000/`　→　`https://xxxxxxxxxxxx.execute-api.ap-northeast-1.amazonaws.com/api/`
+  - 例：`http://127.0.0.1:8000/`　→　`https://xxxxxxxxxxxx.execute-api.ap-northeast-1.amazonaws.com/api/`
 
 ![image](https://github.com/user-attachments/assets/91eb5a80-4917-4896-8b9e-bd4f2dbc6c6b)
 
