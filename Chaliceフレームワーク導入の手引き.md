@@ -73,7 +73,7 @@ PythonでLambdaを用いたサーバーレスアプリケーションを構築�
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
   - `python.exe -m pip install -r requirements.txt`
 
-![image](https://github.com/user-attachments/assets/fbab7bb8-42ab-4059-b885-3efb7971843c)
+![image](https://github.com/user-attachments/assets/12b7e01b-7faa-4a09-90e6-6ca7dce54097)
 
 ## フォルダ構成について
 ここまでの作業時点でのフォルダ構成について記載する<br>
@@ -91,7 +91,7 @@ chalice-template<br>
   - `cd chaliceApp`
   - `chalice local --stage local --port 8000`
 - 「Serving on ……」に表示されたリンクを押下して以下の画面がブラウザに表示されることを確認<br>
-![image](https://github.com/user-attachments/assets/dbbc4e0b-09ed-4386-b6a8-368761d60fd8)
+![image](https://github.com/user-attachments/assets/53be3583-a34c-4b7d-ad50-799e03785be8)
 ![image](https://github.com/user-attachments/assets/28d89f1f-1e77-40e8-ad52-f53cefe7214c)
   - 終了はコマンド等ではなく、単純にターミナルを閉じる形で対応
 - 一応、これで実行確認は出来ているのだが、実感が湧かない……
