@@ -2,11 +2,18 @@
 本wikiでは、ローカル環境上にChaliceフレームワークを用いたプロジェクトの開発環境の構築手順について記載する<br>
 また、AWS環境へのデプロイ等についても手順を記載する
 
+## Chaliceとは？
+AWSが提供しているサーバーレスアプリケーションを作成するフレームワーク<br>
+PythonでLambdaを用いたサーバーレスアプリケーションを構築する際に用いられる
+
 > [!TIP]
 > **Chaliceの意味**<br>
 > 西方教会で「聖杯」という意味があるそうです<br>
 > どういう思いを込めてフレームワークにこのような名前を付けたのか気になりますね<br>
 
+## 動作確認について
+本手順はAWSの12か月間無料枠を利用した確認を前提とする<br>
+その為、無料枠が適用されないユーザーで実施した際に課金が発生する可能性がある点は留意すること
 
 ## 手順目次
 * PyCharmのインストール
@@ -42,7 +49,8 @@
 - 「新規インタープリターの追加」 → 「ローカルインタープリターの追加」を選択
 - Virtualenv環境が選択された状態で以下の内容で入力する
   - 環境は「新規」を選択
-  - 場所はプロジェクトを
+  - 場所はプロジェクトを格納した任意の場所に空のディレクトリを作成し、選択する
+  - その他はデフォルトのままでOK
 
 > [!TIP]
 > **仮想環境を使う理由について**<br>
@@ -63,7 +71,6 @@
 
 選択後、構築された仮想環境に対して、「requirements.txt」に記載されたパッケージをインストールする
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
-  - `cd chaliceApp`
   - `python.exe -m pip install -r requirements.txt`
 
 ![image](https://github.com/user-attachments/assets/fbab7bb8-42ab-4059-b885-3efb7971843c)
@@ -79,6 +86,7 @@ chalice-template
 ## プロジェクトのローカル実行
 ここまでの作業でローカルでの実行環境が構築出来ている為、ローカルでAPIとして実行してみる
 - 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
+  - `cd chaliceApp`
   - `chalice local --stage local --port 8000`
 - 「Serving on ……」に表示されたリンクを押下して以下の画面がブラウザに表示されることを確認<br>
 ![image](https://github.com/user-attachments/assets/dbbc4e0b-09ed-4386-b6a8-368761d60fd8)
@@ -114,8 +122,36 @@ chalice-template
   - Default region name [None]: ap-northeast-1
   - Default output format [None]:json
 
+### デプロイの実施
+- 画面左下 → 下から3つ目のターミナルを選択 → 以下のコマンドを入力し、実行
+  - `chalice deploy --profile chalice`
+  - 以下の様なメッセージがコンソールに出力出来ればOK
+    - 表示されたリンクに飛ぶとAWS上に配置したAPIにアクセスし、その結果がブラウザに表示される
+```
+Creating deployment package.
+Reusing existing deployment package.
+Creating IAM role: chaliceApp-dev
+Creating lambda function: chaliceApp-dev
+Creating Rest API
+Resources deployed:
+  - Lambda ARN: arn:aws:lambda:ap-northeast-1:xxxxxxxxxxxx:function:chaliceApp-dev
+  - Rest API URL: https://xxxxxxxxxxxx.execute-api.ap-northeast-1.amazonaws.com/api/
+```
+### APIの動作確認
+- [こちら](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/API%E2%80%90Tester%E3%82%92%E7%94%A8%E3%81%84%E3%81%9FAPI%E5%AE%9F%E8%A1%8C%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)の記載を一例に他のAPIも含め、テスト可能
 
+### リソースの削除
+- 不要となった際に以下のコマンドで削除する
+  - `chalice delete --profile chalice`
+  - 以下の様なメッセージがコンソールに出力出来ればOK
+```
+Deleting Rest API: xxxxxxxxxxxx
+Deleting function: arn:aws:lambda:ap-northeast-1:xxxxxxxxxxxx:function:chaliceApp-dev
+Deleting IAM role: chaliceApp-dev
+```
 
+> [!CAUTION]
+> 残しておくと思わぬ課金が発生する場合がある為、不要なリソースの消し忘れには注意！
 
 
 ## 参考サイト
@@ -126,6 +162,8 @@ chalice-template
   - 今回はVSCodeの設定を引き継いた為、設定は不要だったが必要な場合はこちらを参照して設定を行う
 - [サクッとChaliceでAPI作ってみた！(入門編)](https://www.cloudbuilders.jp/articles/2265/)
   - Chalice関係の情報についてはこちらを参照
+- [爆速 API 開発を実現するサーバーレスアプリケーション開発向けフレームワーク](https://aws.amazon.com/jp/builders-flash/202003/chalice-api/)
+  - AWS公式によるChalice紹介ページ
 - [【Windows】AWS CLI のインストールと設定手順（Python＆pip使用）](https://qiita.com/C_HERO/items/711edd101ea79198bdfb)
   - AWS CLIについては、こちらの記事で単独でのインストールから詳細な手順が記載されている
   - 今回は仮想環境構築時にrequirements.txtを用いて一括インストールをしている為、詳細はこちらを参照
