@@ -76,11 +76,13 @@ PythonでLambdaを用いたサーバーレスアプリケーションを構築�
 ![image](https://github.com/user-attachments/assets/fbab7bb8-42ab-4059-b885-3efb7971843c)
 
 ## フォルダ構成について
-ここまでの作業時点でのフォルダ構成について記載する
-chalice-template
-|-chaliceApp
-|-chalice-api-test.json
-|-README.md
+ここまでの作業時点でのフォルダ構成について記載する<br>
+chalice-template<br>
+┠ chaliceApp/<br>
+┃　┗ requirements.txt<br>
+┠ chalice-api-test.json<br>
+┠ README.md<br>
+┗ requirements.txt　→　今回の手順ではこちらを使用<br>
 
 
 ## プロジェクトのローカル実行
