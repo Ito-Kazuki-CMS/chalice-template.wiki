@@ -37,6 +37,7 @@
 - 「@app.route('/') テスト」を選択する
 - `http://127.0.0.1:8000/`の部分をコンソールに出力されたURLに置き換える
   - 例：`http://127.0.0.1:8000/`　→　`https://xxxxxxxxxxxx.execute-api.ap-northeast-1.amazonaws.com/api/`
+- 「送信」ボタンを押下し、以下の様に200OKが返却されていれば成功<br>
 
 ![image](https://github.com/user-attachments/assets/91eb5a80-4917-4896-8b9e-bd4f2dbc6c6b)
 
