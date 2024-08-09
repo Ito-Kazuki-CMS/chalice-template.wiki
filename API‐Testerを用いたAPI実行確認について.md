@@ -21,16 +21,25 @@
 ![image](https://github.com/user-attachments/assets/66e52591-4655-4135-9947-107ec94b90d0)
 
 ## ローカル環境での実行に対するテスト
-- 前提：[こちらの作業](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/chalice%E5%B0%8E%E5%85%A5%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D#%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E5%AE%9F%E8%A1%8C)まで実施した状態でテストを実施すること
+- 前提：[こちらの作業](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/Chalice%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E5%B0%8E%E5%85%A5%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D#%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E5%AE%9F%E8%A1%8C)まで実施した状態でテストを実施すること
 - 「@app.route('/') テスト」を選択する
-- 「http\://127.0.0.1:8000」の部分を自身の環境に合わせる
-  - [こちらの作業](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/chalice%E5%B0%8E%E5%85%A5%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D#%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%AE%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E5%AE%9F%E8%A1%8C)で「Serving on ……」に表示されたリンクに置き換える形で編集を行う
+- `http://127.0.0.1:8000`の部分を自身の環境に合わせる
+  - 「Serving on ……」に表示されたリンクに置き換える形で編集を行う
   - 他のテストも同様に置き換えるが「/」以降は編集しないこと
 - 「送信」ボタンを押下し、以下の様に200OKが返却されていれば成功<br>
+
 ![image](https://github.com/user-attachments/assets/c6c6f9a6-8daa-49df-9b9d-ff3db0430428)
+- 他のAPIについても同様の箇所を同様の内容にて置き換える編集を行う事でテスト可能
 
 
 ## AWS環境での実行に対するテスト
+- 前提：[こちらの作業](https://github.com/Ito-Kazuki-CMS/chalice-template/wiki/Chalice%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E5%B0%8E%E5%85%A5%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D#%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%AE%E5%AE%9F%E6%96%BD)
+- 「@app.route('/') テスト」を選択する
+- `http://127.0.0.1:8000/`の部分をコンソールに出力されたURLに置き換える
+  - `http://127.0.0.1:8000/`　→　`https://xxxxxxxxxxxx.execute-api.ap-northeast-1.amazonaws.com/api/`
 
+![image](https://github.com/user-attachments/assets/91eb5a80-4917-4896-8b9e-bd4f2dbc6c6b)
+
+- 他のAPIについても同様の箇所を同様の内容にて置き換える編集を行う事でテスト可能
 
 
